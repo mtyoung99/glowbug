@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Glowbug</string>
+    <string name="daily">Daily</string>
+    <string name="daily_long">Daily Maze</string>
+    <string name="classic">Classic</string>
+    <string name="blitz">Blitz</string>
+    <string name="dark">Lights Out</string>
+</resources>

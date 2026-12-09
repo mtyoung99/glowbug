@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="daily" android:enabled="true" android:icon="@drawable/sc_daily"
+        android:shortcutShortLabel="@string/daily" android:shortcutLongLabel="@string/daily_long">
+        <intent android:action="android.intent.action.VIEW" android:data="glowbug://daily"
+            android:targetPackage="io.github.mtyoung99.glowbug"
+            android:targetClass="io.github.mtyoung99.glowbug.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="classic" android:enabled="true" android:icon="@drawable/sc_classic"
+        android:shortcutShortLabel="@string/classic" android:shortcutLongLabel="@string/classic">
+        <intent android:action="android.intent.action.VIEW" android:data="glowbug://classic"
+            android:targetPackage="io.github.mtyoung99.glowbug"
+            android:targetClass="io.github.mtyoung99.glowbug.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="blitz" android:enabled="true" android:icon="@drawable/sc_blitz"
+        android:shortcutShortLabel="@string/blitz" android:shortcutLongLabel="@string/blitz">
+        <intent android:action="android.intent.action.VIEW" android:data="glowbug://blitz"
+            android:targetPackage="io.github.mtyoung99.glowbug"
+            android:targetClass="io.github.mtyoung99.glowbug.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="dark" android:enabled="true" android:icon="@drawable/sc_dark"
+        android:shortcutShortLabel="@string/dark" android:shortcutLongLabel="@string/dark">
+        <intent android:action="android.intent.action.VIEW" android:data="glowbug://dark"
+            android:targetPackage="io.github.mtyoung99.glowbug"
+            android:targetClass="io.github.mtyoung99.glowbug.MainActivity" />
+    </shortcut>
+</shortcuts>

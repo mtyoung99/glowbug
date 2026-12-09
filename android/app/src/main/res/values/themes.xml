@@ -1,0 +1,9 @@
+<resources>
+    <color name="ic_bg">#101a48</color>
+    <color name="night">#070C24</color>
+    <style name="Theme.Glowbug" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorPrimary">@color/ic_bg</item>
+        <item name="android:colorAccent">#FFD166</item>
+    </style>
+</resources>
