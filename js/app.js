@@ -11,12 +11,15 @@ const saveKey=m=>'gb-save-'+m;
 const buzz=ms=>{if(!PLAY.vib)return;try{if(window.GlowbugApp&&window.GlowbugApp.vibrate)window.GlowbugApp.vibrate(ms);else if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
 function keepAwake(on){try{if(window.GlowbugApp&&window.GlowbugApp.keepAwake){window.GlowbugApp.keepAwake(!!on);return}}catch(e){}
   try{if(on&&navigator.wakeLock&&!keepAwake.lock)navigator.wakeLock.request('screen').then(l=>{keepAwake.lock=l;l.addEventListener('release',()=>keepAwake.lock=null)}).catch(()=>{});else if(!on&&keepAwake.lock){keepAwake.lock.release().catch(()=>{});keepAwake.lock=null}}catch(e){}}
-function show(v){view=v;{const t=textScale();if(Math.abs(t-TS)>.02){TS=t;document.documentElement.style.setProperty('--ts',TS)}}['home','game','stats'].forEach(id=>$(id).hidden=id!==v);if(v==='home'){SND.scene('menu');startHeroArt()}else stopHeroArt();try{window.GlowbugApp&&window.GlowbugApp.setScreen&&window.GlowbugApp.setScreen(v)}catch(e){}}
+function show(v){view=v;BACKDROP.hold(v==='game'); // the liquid holds still while you play, so the maze stays smooth
+  {const t=textScale();if(Math.abs(t-TS)>.02){TS=t;document.documentElement.style.setProperty('--ts',TS)}}['home','game','stats'].forEach(id=>$(id).hidden=id!==v);if(v==='home'){SND.scene('menu');startHeroArt()}else stopHeroArt();try{window.GlowbugApp&&window.GlowbugApp.setScreen&&window.GlowbugApp.setScreen(v)}catch(e){}}
 function chips(el,items,cur,onPick){el.innerHTML=items.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;SND.tap();[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));onPick(b.dataset.k)}}
 const openM=id=>{$(id).hidden=false;const s=$(id).querySelector('.sheet');if(s)s.scrollTop=0};
 const closeM=id=>{$(id).hidden=true};
 function applyStyle(){document.body.classList.toggle('light',OPT.style==='dawn');DR.setStyle(OPT.style,OPT.glow);
-  document.querySelector('meta[name=theme-color]').setAttribute('content',OPT.style==='dawn'?'#f6e6c8':'#0b1230')}
+  // a chosen background (the same set as Solitaire's tables) sits behind the screens; the maze keeps its own look
+  const edge=BACKDROP.set(OPT.bg,OPT.bgmove,OPT.style!=='dawn'),c=edge||(OPT.style==='dawn'?'#f6e6c8':'#0b1230');
+  document.querySelector('meta[name=theme-color]').setAttribute('content',c);BACKDROP.bars(c)}
 
 /* ---------- home ---------- */
 function best(mode){let b=null;for(const r of RES.values())if(r.mode===mode&&(!b||r.score>b.score))b=r;return b}
@@ -196,13 +199,13 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- pause ---------- */
-function pause(){if(!G||G.over||paused)return;paused=true;saveGame();
+function pause(){if(!G||G.over||paused)return;paused=true;BACKDROP.hold(false);saveGame();
   $('mSub').textContent=G.mode==='lesson'?lesson.name:`${M_[G.mode].name}${G.mode==='daily'?'':' · '+GB.DIFF[G.diff].name} · level ${G.level}`;
   chips($('mCtl'),[['swipe','Swipe'],['pad','Arrow pad']],PLAY.controls,k=>{PLAY.controls=k;savePLAY();$('pad').hidden=k!=='pad';sizeBoard()});
   chips($('mSnd'),[['on','On'],['fx','Effects only'],['off','Off']],SO.mute?'off':SO.music?'on':'fx',k=>{SO.mute=k==='off';SO.music=k==='on';SO.sfx=k!=='off';saveSO();SND.music()});
   $('mRestart').hidden=G.mode==='lesson';
   openM('menu');keepAwake(false)}
-function resume(){closeM('menu');closeM('help');paused=false;lastT=0;keepAwake(true);if(G&&G.phase==='play'){G.phase='ready';G.phaseT=1;banner()}}
+function resume(){closeM('menu');closeM('help');paused=false;BACKDROP.hold(view==='game');lastT=0;keepAwake(true);if(G&&G.phase==='play'){G.phase='ready';G.phaseT=1;banner()}}
 $('gPause').addEventListener('click',()=>{SND.tap();pause()});
 $('mClose').addEventListener('click',resume);
 $('mRules').addEventListener('click',()=>showRules(G?G.mode:'classic'));
@@ -281,8 +284,11 @@ function lessonDone(){
 }
 
 /* ---------- style and sound ---------- */
+function drawBg(){BACKDROP.picker($('bgSet'),{value:OPT.bg,move:OPT.bgmove,night:OPT.style!=='dawn',orig:{name:'Original',bg:'radial-gradient(120% 80% at 50% 20%,var(--bg1),var(--bg2))'},accent:'var(--acc)',
+  onChange:(v,mv)=>{OPT.bg=v;OPT.bgmove=mv;saveOPT();applyStyle();drawBg();SND.tap()}})}
 function openStyle(){
   $('styles').innerHTML=Object.entries(DRAW.STYLES).map(([k,s])=>{const bg={night:'linear-gradient(135deg,#13214a,#2f7a4c)',neon:'linear-gradient(135deg,#05050c 40%,#45b1b5)',dawn:'linear-gradient(135deg,#fdf3df,#98b552)',bold:'linear-gradient(135deg,#000 50%,#fff 50%)'}[k];return`<button class="sty" data-k="${k}" aria-pressed="${OPT.style===k}"><i style="background:${bg}"></i>${s.name}</button>`}).join('');
+  drawBg();
   $('glows').innerHTML=Object.entries(DRAW.GLOWS).map(([k,c])=>`<button data-k="${k}" aria-pressed="${OPT.glow===k}" aria-label="${k}"><i style="background:radial-gradient(circle,${c[0]},${c[1]})"></i></button>`).join('');
   chips($('ctlSet'),[['swipe','Swipe'],['pad','Arrow pad']],PLAY.controls,k=>{PLAY.controls=k;savePLAY()});
   chips($('swSet'),[['low','Firm'],['normal','Normal'],['high','Light']],PLAY.swipe,k=>{PLAY.swipe=k;savePLAY()});
@@ -291,7 +297,7 @@ function openStyle(){
   chips($('musSet'),[['on','On'],['off','Off']],SO.music&&!SO.mute?'on':'off',k=>{SO.music=k==='on';if(SO.music)SO.mute=false;saveSO();SND.init();SND.music()});
   $('musVol').value=SO.vol;openM('style');
 }
-$('styles').addEventListener('click',e=>{const b=e.target.closest('.sty');if(!b)return;OPT.style=b.dataset.k;saveOPT();applyStyle();[...$('styles').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawHome()});
+$('styles').addEventListener('click',e=>{const b=e.target.closest('.sty');if(!b)return;OPT.style=b.dataset.k;saveOPT();applyStyle();drawBg();[...$('styles').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawHome()});
 $('glows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;OPT.glow=b.dataset.k;saveOPT();applyStyle();[...$('glows').children].forEach(x=>x.setAttribute('aria-pressed',x===b));for(const k in heroBits)delete heroBits[k]});
 $('musVol').addEventListener('input',e=>{SO.vol=+e.target.value;saveSO();SND.music()});
 $('hStyle').addEventListener('click',()=>{SND.tap();openStyle()});
