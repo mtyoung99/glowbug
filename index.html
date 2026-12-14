@@ -42,6 +42,11 @@ h1,h2{white-space:nowrap}
 .htop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .htop h1{font-size:36px;line-height:1.05;margin:0;letter-spacing:-.4px;background:linear-gradient(90deg,#fff3b0,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
 body.light .htop h1{background:linear-gradient(90deg,#c46d00,#e8961c);-webkit-background-clip:text;background-clip:text}
+/* a chosen background (Style > Background) behind the Daybreak look: text and buttons straight on it turn light */
+[data-bdx] body.light{--ink:#f5f0e2;--mute:rgba(245,240,226,.78)}
+[data-bdx] body.light :is(.mcard,.tip,.sheet,.tile,.ccard){--ink:#2b2340;--mute:rgba(43,35,64,.72);color:var(--cink)}
+[data-bdx] body.light .iconb,[data-bdx] body.light .hbtn,[data-bdx] body.light #pad button,[data-bdx] body.light .tabs button{background:rgba(255,255,255,.14)}
+[data-bdx] body.light .tabs button.on{background:#f5f0e2;color:#10142e}
 .hacts{display:flex;gap:8px;align-items:center;margin-left:auto}
 #hero{display:block;width:100%;height:96px}
 .modes{display:grid;gap:10px}
@@ -253,6 +258,7 @@ textarea.csv{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;border
 <div class="modal" id="style" hidden><div class="sheet" role="dialog" aria-label="Style and sound">
 <h2>Style and sound</h2>
 <div class="lbl">Look</div><div class="stys" id="styles"></div>
+<div class="lbl">Background</div><div id="bgSet"></div>
 <div class="lbl">Glowbug's light</div><div class="glows" id="glows"></div>
 <div class="lbl">Steering</div><div class="chipset" id="ctlSet"></div>
 <div class="lbl">Swipe sensitivity</div><div class="chipset" id="swSet"></div>
@@ -272,6 +278,7 @@ textarea.csv{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;border
 <p class="sync" id="sync">Results are saved on this device.</p>
 </section>
 
+<script src="js/backdrop.js"></script>
 <script src="js/maze.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/settings.js"></script>

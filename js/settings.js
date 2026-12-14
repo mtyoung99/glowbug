@@ -12,7 +12,7 @@ function dayDiff(a,b){const p=x=>{const[y,m,d]=x.split('-').map(Number);return D
 
 /* ---------- options ---------- */
 // look
-let OPT=Object.assign({style:'night',glow:'gold'},store.get('gb-style-v1',{}));
+let OPT=Object.assign({style:'night',glow:'gold',bg:'',bgmove:true},store.get('gb-style-v1',{}));
 // sound
 let SO=Object.assign({sfx:true,music:true,vol:.4,mute:false},store.get('gb-sound-v1',{}));
 // how you play: swipe anywhere, or a pad of arrows under the maze; difficulty per game

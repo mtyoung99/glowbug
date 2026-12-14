@@ -2,9 +2,9 @@
 // on the first open; the time stamp skips GitHub's 10-minute server copy) and fall back to the saved copy offline.
 // Other files are served from the saved copy and refreshed in the background.
 // Bump CACHE with every update.
-const CACHE = 'glowbug-v1';
+const CACHE = 'glowbug-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icons/classic.png', 'icons/wild.png', 'icons/daily.png', 'icons/blitz.png', 'icons/dark.png',
-  'js/maze.js', 'js/engine.js', 'js/settings.js', 'js/sound.js', 'js/draw.js', 'js/coach.js', 'js/app.js',
+  'js/backdrop.js', 'js/maze.js', 'js/engine.js', 'js/settings.js', 'js/sound.js', 'js/draw.js', 'js/coach.js', 'js/app.js',
   'fonts/outfit-400.woff2', 'fonts/outfit-500.woff2', 'fonts/outfit-600.woff2', 'fonts/outfit-700.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
